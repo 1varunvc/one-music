@@ -18,7 +18,7 @@ app.get("/", function(req, res) {
 
 app.post("/", function(req, res) {
   const query = req.body.queryValue;
-  const apiKey = "REDACTED"
+  const apiKey = "{API_KEY}"
   const url = "https://www.googleapis.com/youtube/v3/search?key=" + apiKey + "&part=snippet&q=" + query + "&maxResults=1&order=relevance&type=video";
 
   https.get(url, (response) => {

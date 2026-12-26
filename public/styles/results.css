@@ -150,6 +150,7 @@ iframe {
 .item {
   display: flex;
   align-items: center;
+  cursor: pointer;
 }
 
 .itemInfo {

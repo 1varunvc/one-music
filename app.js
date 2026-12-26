@@ -83,28 +83,33 @@ app.get("/", function(req, res) {
 });
 
 // The data that server should GET when the GET request is sent by the client, upon entering the search queryValue, in the search bar (form).
-app.get("/search", async function(req, res) {
+app.get("/search", async function(req, res, next) {
 
-  // Accessing the queryValue user submitted in index.html.
-  const query = req.query.queryValue;
-  let results = await fetchYouTubeResults(query);
+  // Accessing the queryValue user submitted in index.html. The form requires one, but the address bar does not.
+  const query = String(req.query.queryValue || "").trim();
+  if (!query) return res.redirect("/");
 
-  let i = 0;
+  let results = {};
 
-  if (req.user) {
-    // User is logged in, fetch Spotify results
-    let spotifyResults = await fetchSpotifyResults(query, req.user.accessToken);
-    Object.assign(results, spotifyResults);
+  try {
+    results = await fetchYouTubeResults(query);
+
+    if (req.user) {
+      // User is logged in, fetch Spotify results
+      let spotifyResults = await fetchSpotifyResults(query, req.user.accessToken);
+      Object.assign(results, spotifyResults);
+    }
+  } catch (error) {
+    return next(error);
   }
 
   res.render("results", {
     query: query,
     user: req.user,
 
-    // If there is no key named 'id' in ytQueryAppJs, set its values as { id: [], thumb: [], title: [], channel: [] }.
-    ytQueryEjs: (results.ytQueryAppJs && 'id' in results.ytQueryAppJs) ? results.ytQueryAppJs : { id: [], thumb: [], title: [], channel: [] },
-    ytCoverUniqueEjs: (results.ytCoverUniqueAppJs && 'id' in results.ytCoverUniqueAppJs) ? results.ytCoverUniqueAppJs : { id: [], thumb: [], title: [], channel: [] },
-    ytLiveUniqueEjs: (results.ytLiveUniqueAppJs && 'id' in results.ytLiveUniqueAppJs) ? results.ytLiveUniqueAppJs : { id: [], thumb: [], title: [], channel: [] },
+    ytQueryEjs: results.ytQueryAppJs,
+    ytCoverUniqueEjs: results.ytCoverUniqueAppJs,
+    ytLiveUniqueEjs: results.ytLiveUniqueAppJs,
 
     spotifyTrackId: results.spotifyTrackId,
     spotifyTrackThumb: results.spotifyTrackThumb,

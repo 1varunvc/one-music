@@ -1,0 +1,12 @@
+<% if (videos.length > 0) { %>
+<h3 class="itemHeading"><%= heading %></h3>
+<% videos.forEach((video) => { %>
+<div class="item" role="button" tabindex="0" data-youtube-id="<%= video.id %>">
+  <img class="itemThumb itemThumbVideo" src="<%= video.thumb %>" width="" height="" alt="">
+  <div class="itemInfo">
+    <p class="itemTitle"><%= video.title %><br></p>
+    <p class="itemChannel"><%= video.channel %></p>
+  </div>
+</div>
+<% }) %>
+<% } %>

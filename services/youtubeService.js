@@ -2,167 +2,64 @@ const axios = require("axios");
 const he = require("he");
 const keys = require("../config/keys");
 
-let ytQueryResult = "";
-let ytCoverResult = "";
-let ytLiveResult = "";
+// Whole words only, so that "Alive" or "Oliver" is not mistaken for a search for live performances.
+const COVER = /\bcovers?\b/gi;
+const LIVE = /\blive\b/gi;
 
-let ytQueryAppJs = [];
-
-let ytCoverAppJs = [];
-let ytCoverUniqueAppJs = [];
-
-let ytLiveAppJs = [];
-let ytLiveUniqueAppJs = [];
-
-// Declaring variables for the function 'ytAxiosGetFunc'
-let urlOfYtAxiosGetFunc = "";
-
-// This function GETs data, parses it, allocates required values in an array.
-async function ytAxiosGetFunc(queryOfYtAxiosGetFunc, maxResultsOfYtAxiosGetFunc) {
-
-    let ytExtractedResult = [];
-    let ytVideoId = [];
-    let ytVideoThumb = [];
-    let ytVideoTitle = [];
-    let ytVideoChannel = [];
-    urlOfYtAxiosGetFunc = "https://www.googleapis.com/youtube/v3/search?key=" + keys.google.apiKey + "&part=snippet&order=relevance&type=video&videoEmbeddable=true";
-
-    try {
-        let ytResponse = await axios({
-            url: urlOfYtAxiosGetFunc,
-            method: "get",
-            params: {
-                q: queryOfYtAxiosGetFunc,
-                maxResults: maxResultsOfYtAxiosGetFunc
-            }
-        })
-
-        let ytResult = ytResponse.data;
-
-        for (let i = 0; i < (ytResult.items).length; i++) {
-            ytVideoId[i] = ytResult.items[i].id.videoId;
-            ytVideoThumb[i] = ytResult.items[i].snippet.thumbnails.default.url;
-            ytVideoTitle[i] = he.decode(ytResult.items[i].snippet.title);
-            ytVideoChannel[i] = he.decode(ytResult.items[i].snippet.channelTitle);
+// This function GETs data, parses it, and returns one object for each video.
+async function ytAxiosGetFunc(query, maxResults) {
+    const ytResponse = await axios({
+        url: "https://www.googleapis.com/youtube/v3/search",
+        method: "get",
+        params: {
+            key: keys.google.apiKey,
+            part: "snippet",
+            order: "relevance",
+            type: "video",
+            videoEmbeddable: true,
+            q: query,
+            maxResults: maxResults
         }
+    });
 
-        return {
-            id: ytVideoId,
-            thumb: ytVideoThumb,
-            title: ytVideoTitle,
-            channel: ytVideoChannel
-        };
-    } catch (e) {
-        console.log(e);
-    }
+    return ytResponse.data.items.map((item) => ({
+        id: item.id.videoId,
+        thumb: item.snippet.thumbnails.default.url,
+        title: he.decode(item.snippet.title),
+        channel: he.decode(item.snippet.channelTitle)
+    }));
 }
 
-
 // https://stackoverflow.com/a/14930567/14597561
+// Videos are compared by their id, so every row keeps its own thumbnail, title, and channel.
 function compareAndRemove(removeFromThis, compareToThis) {
-    removeFromThis = removeFromThis.filter(val => !compareToThis.includes(val));
-    return (removeFromThis);
+    const idsToRemove = compareToThis.map((video) => video.id);
+    return removeFromThis.filter((video) => !idsToRemove.includes(video.id));
 }
 
 async function fetchYouTubeResults(query) {
-    // Fetching top results related to user's query and putting them in the array.
-    ytQueryAppJs = await ytAxiosGetFunc(query, 4);
-    console.log("ytQueryAppJs:");
-    console.log(ytQueryAppJs);
+    const isCoverQuery = query.search(COVER) !== -1;
+    const isLiveQuery = query.search(LIVE) !== -1;
 
-    // Fetching 'cover' songs related to user's query and putting them in the array.
-    if (query.includes("cover") === true) {
-        ytCoverAppJs = await ytAxiosGetFunc(query, 8);
-        console.log("ytCoverAppJs:");
-        console.log(ytCoverAppJs);
+    const [ytResult, ytCoverResult, ytLiveResult] = await Promise.all([
+        // Fetching top results related to user's query.
+        // A query that already says 'cover' or 'live' fetches 8. The first 4 are the top results and the other 4 fill its own section.
+        ytAxiosGetFunc(query, (isCoverQuery || isLiveQuery) ? 8 : 4),
 
-        // Removing redundant values.
-        ytCoverUniqueAppJs.id = compareAndRemove(ytCoverAppJs.id, ytQueryAppJs.id);
-        ytCoverUniqueAppJs.thumb = compareAndRemove(ytCoverAppJs.thumb, ytQueryAppJs.thumb);
-        ytCoverUniqueAppJs.title = compareAndRemove(ytCoverAppJs.title, ytQueryAppJs.title);
-        ytCoverUniqueAppJs.channel = compareAndRemove(ytCoverAppJs.channel, ytQueryAppJs.channel);
+        // Fetching 'cover' songs related to user's query.
+        isCoverQuery ? [] : ytAxiosGetFunc(isLiveQuery ? query.replace(LIVE, "cover") : query + " cover", 4),
 
-        console.log("ytCoverUniqueAppJs:");
-        console.log(ytCoverUniqueAppJs);
-    } else if (query.includes("live") === true) {
-        ytCoverAppJs = await ytAxiosGetFunc(query.replace("live", " cover "), 4);
-        console.log("ytCoverAppJs:");
-        console.log(ytCoverAppJs);
+        // Fetching 'live performances' related to user's query.
+        isLiveQuery ? [] : ytAxiosGetFunc(isCoverQuery ? query.replace(COVER, "live") : query + " live", 4)
+    ]);
 
-        // Removing redundant values.
-        ytCoverUniqueAppJs.id = compareAndRemove(ytCoverAppJs.id, ytQueryAppJs.id);
-        ytCoverUniqueAppJs.thumb = compareAndRemove(ytCoverAppJs.thumb, ytQueryAppJs.thumb);
-        ytCoverUniqueAppJs.title = compareAndRemove(ytCoverAppJs.title, ytQueryAppJs.title);
-        ytCoverUniqueAppJs.channel = compareAndRemove(ytCoverAppJs.channel, ytQueryAppJs.channel);
+    const ytQueryAppJs = ytResult.slice(0, 4);
+    const ytRemainingResult = ytResult.slice(4);
 
-        console.log("ytCoverUniqueAppJs:");
-        console.log(ytCoverUniqueAppJs);
-    } else {
-        ytCoverAppJs = await ytAxiosGetFunc(query + " cover", 4);
-        console.log("ytCoverAppJs:");
-        console.log(ytCoverAppJs);
+    // Removing redundant values.
+    const ytCoverUniqueAppJs = compareAndRemove(isCoverQuery ? ytRemainingResult : ytCoverResult, ytQueryAppJs);
+    const ytLiveUniqueAppJs = compareAndRemove(isLiveQuery ? ytRemainingResult : ytLiveResult, ytQueryAppJs.concat(ytCoverUniqueAppJs));
 
-        // Removing redundant values.
-        ytCoverUniqueAppJs.id = compareAndRemove(ytCoverAppJs.id, ytQueryAppJs.id);
-        ytCoverUniqueAppJs.thumb = compareAndRemove(ytCoverAppJs.thumb, ytQueryAppJs.thumb);
-        ytCoverUniqueAppJs.title = compareAndRemove(ytCoverAppJs.title, ytQueryAppJs.title);
-        ytCoverUniqueAppJs.channel = compareAndRemove(ytCoverAppJs.channel, ytQueryAppJs.channel);
-
-        console.log("ytCoverUniqueAppJs:");
-        console.log(ytCoverUniqueAppJs);
-    }
-
-    // Fetching 'live performances' related to user's query and putting them in the array.
-    if (query.includes("live") === true) {
-        ytLiveAppJs = await ytAxiosGetFunc(query, 8);
-        console.log("ytLiveAppJs:");
-        console.log(ytLiveAppJs);
-
-        // Removing redundant values.
-        ytLiveUniqueAppJs.id = compareAndRemove(ytLiveAppJs.id, (ytQueryAppJs.id).concat(ytCoverUniqueAppJs.id));
-        ytLiveUniqueAppJs.thumb = compareAndRemove(ytLiveAppJs.thumb, (ytQueryAppJs.thumb).concat(ytCoverUniqueAppJs.thumb));
-        ytLiveUniqueAppJs.title = compareAndRemove(ytLiveAppJs.title, (ytQueryAppJs.title).concat(ytCoverUniqueAppJs.title));
-        ytLiveUniqueAppJs.channel = compareAndRemove(ytLiveAppJs.channel, (ytQueryAppJs.channel).concat(ytCoverUniqueAppJs.channel));
-
-        console.log("ytLiveUniqueAppJs:");
-        console.log(ytLiveUniqueAppJs);
-    } else if (query.includes("cover") === true) {
-        ytLiveAppJs = await ytAxiosGetFunc(query.replace("cover", " live "), 4);
-        console.log("ytLiveAppJs:");
-        console.log(ytLiveAppJs);
-
-        // Removing redundant values.
-        ytLiveUniqueAppJs.id = compareAndRemove(ytLiveAppJs.id, (ytQueryAppJs.id).concat(ytCoverUniqueAppJs.id));
-        ytLiveUniqueAppJs.thumb = compareAndRemove(ytLiveAppJs.thumb, (ytQueryAppJs.thumb).concat(ytCoverUniqueAppJs.thumb));
-        ytLiveUniqueAppJs.title = compareAndRemove(ytLiveAppJs.title, (ytQueryAppJs.title).concat(ytCoverUniqueAppJs.title));
-        ytLiveUniqueAppJs.channel = compareAndRemove(ytLiveAppJs.channel, (ytQueryAppJs.channel).concat(ytCoverUniqueAppJs.channel));
-
-        console.log("ytLiveUniqueAppJs:");
-        console.log(ytLiveUniqueAppJs);
-    } else {
-        ytLiveAppJs = await ytAxiosGetFunc(query + " live", 4);
-        console.log("ytLiveAppJs:");
-        console.log(ytLiveAppJs);
-
-        // Removing redundant values.
-        ytLiveUniqueAppJs.id = compareAndRemove(ytLiveAppJs.id, (ytQueryAppJs.id).concat(ytCoverUniqueAppJs.id));
-        ytLiveUniqueAppJs.thumb = compareAndRemove(ytLiveAppJs.thumb, (ytQueryAppJs.thumb).concat(ytCoverUniqueAppJs.thumb));
-        ytLiveUniqueAppJs.title = compareAndRemove(ytLiveAppJs.title, (ytQueryAppJs.title).concat(ytCoverUniqueAppJs.title));
-        ytLiveUniqueAppJs.channel = compareAndRemove(ytLiveAppJs.channel, (ytQueryAppJs.channel).concat(ytCoverUniqueAppJs.channel));
-
-        console.log("ytLiveUniqueAppJs:");
-        console.log(ytLiveUniqueAppJs);
-    }
-
-    console.log("Values to be sent for rendering: ");
-    console.log("ytQueryAppJs");
-    console.log(ytQueryAppJs);
-    console.log("ytCoverUniqueAppJs");
-    console.log(ytCoverUniqueAppJs);
-    console.log("ytLiveUniqueAppJs");
-    console.log(ytLiveUniqueAppJs);
-
-    // The 'results' named EJS file is rendered and fed in response. The 'required' data is passed into it using the following variable(s).
     return {
         ytQueryAppJs: ytQueryAppJs,
         ytCoverUniqueAppJs: ytCoverUniqueAppJs,

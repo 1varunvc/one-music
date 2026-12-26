@@ -78,6 +78,31 @@ test("a search without words returns to the home page", async () => {
     assert.deepStrictEqual(searches, []);
 });
 
+test("an address with a list or an object instead of words returns to the home page", async () => {
+    for (const value of ["[]=song", "[toString]=song", "=one&queryValue=two"]) {
+        const response = await request("/search?queryValue" + value);
+
+        assert.strictEqual(response.headers.get("location"), "/");
+    }
+    assert.deepStrictEqual(searches, []);
+});
+
+test("one failed search keeps the other results, and the page is not cached", async () => {
+    mock.method(axios, "get", async (url, {params}) => {
+        if (params.q === "song live") throw new Error("Request failed");
+        return {data: {items: [video(params.q, "Artist")]}};
+    });
+
+    const response = await request("/search?queryValue=song");
+    const page = await response.text();
+
+    assert.strictEqual(response.status, 200);
+    assert.strictEqual(response.headers.get("cache-control"), "no-store");
+    assert.strictEqual(response.headers.get("netlify-cdn-cache-control"), null);
+    assert.match(page, /data-youtube-id="song cover"/);
+    assert.doesNotMatch(page, /Search is resting/);
+});
+
 test("a failed search shows the hand-picked songs and is not cached", async () => {
     mock.method(axios, "get", async () => {
         throw Object.assign(new Error("Request failed"), {response: {status: 403}, config: {params: {key: "secret-key"}}});

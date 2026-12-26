@@ -91,7 +91,8 @@ app.get("/privacy", function(req, res) {
 app.get("/search", async function(req, res) {
 
   // Accessing the queryValue user submitted in index.html. The form requires one, but the address bar does not.
-  const query = String(req.query.queryValue || "").trim();
+  // An address such as '/search?queryValue[]=song' holds a list or an object, which is treated as no query.
+  const query = typeof req.query.queryValue === "string" ? req.query.queryValue.trim() : "";
   if (!query) return res.redirect("/");
 
   let results = {};
@@ -113,8 +114,11 @@ app.get("/search", async function(req, res) {
     results = handPicked;
   }
 
-  if (isSearchDown) {
-    res.status(503).set("Cache-Control", "no-store");
+  if (isSearchDown) res.status(503);
+
+  if (isSearchDown || results.isIncomplete) {
+    // A page without all of its results is not kept, so the next visit tries again.
+    res.set("Cache-Control", "no-store");
   } else if (!isSpotifyEnabled) {
     // Netlify keeps each results page for a week, so a repeated query uses none of the daily searches.
     res.set("Cache-Control", "public, max-age=0, must-revalidate");

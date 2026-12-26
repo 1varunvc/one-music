@@ -39,7 +39,7 @@ async function fetchYouTubeResults(query) {
     const isCoverQuery = query.search(COVER) !== -1;
     const isLiveQuery = query.search(LIVE) !== -1;
 
-    const [ytResult, ytCoverResult, ytLiveResult] = await Promise.all([
+    const searches = await Promise.allSettled([
         // Fetching top results related to user's query.
         // A query that already says 'cover' or 'live' fetches 8. The first 4 are the top results and the other 4 fill its own section.
         ytAxiosGetFunc(query, (isCoverQuery || isLiveQuery) ? 8 : 4),
@@ -51,6 +51,11 @@ async function fetchYouTubeResults(query) {
         isLiveQuery ? [] : ytAxiosGetFunc(isCoverQuery ? query.replace(COVER, "live") : query + " live", 4)
     ]);
 
+    // The daily limit can run out between these searches, so the ones that worked are still shown.
+    const [ytResult, ytCoverResult, ytLiveResult] = searches.map((search) => search.value || []);
+    const failedSearch = searches.find((search) => search.status === "rejected");
+    if (failedSearch && !ytResult.length && !ytCoverResult.length && !ytLiveResult.length) throw failedSearch.reason;
+
     const ytQueryAppJs = ytResult.slice(0, 4);
     const ytRemainingResult = ytResult.slice(4);
 
@@ -61,7 +66,8 @@ async function fetchYouTubeResults(query) {
     return {
         ytQueryAppJs: ytQueryAppJs,
         ytCoverUniqueAppJs: ytCoverUniqueAppJs,
-        ytLiveUniqueAppJs: ytLiveUniqueAppJs
+        ytLiveUniqueAppJs: ytLiveUniqueAppJs,
+        isIncomplete: Boolean(failedSearch)
     };
 }
 

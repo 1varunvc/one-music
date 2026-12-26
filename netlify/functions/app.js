@@ -8,11 +8,6 @@ export default withLambda(serverless(app));
 
 export const config = {
   path: "/*",
-  preferStatic: true,
-  // This slows down a visitor who sends many searches at once. YouTube allows 100 a day for everyone together.
-  rateLimit: {
-    windowLimit: 20,
-    windowSize: 60,
-    aggregateBy: ["ip", "domain"]
-  }
+  excludedPath: ["/search", "/search/"],
+  preferStatic: true
 };

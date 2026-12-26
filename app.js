@@ -10,6 +10,7 @@ const keys = require("./config/keys");
 // Import YouTube and Spotify service functions
 const {fetchYouTubeResults} = require("./services/youtubeService");
 const {fetchSpotifyResults} = require("./services/spotifyService");
+const handPicked = require("./services/handPicked");
 
 // This app constant is created to be able to access the menthods available in 'express' package.
 const app = express();
@@ -83,13 +84,14 @@ app.get("/", function(req, res) {
 });
 
 // The data that server should GET when the GET request is sent by the client, upon entering the search queryValue, in the search bar (form).
-app.get("/search", async function(req, res, next) {
+app.get("/search", async function(req, res) {
 
   // Accessing the queryValue user submitted in index.html. The form requires one, but the address bar does not.
   const query = String(req.query.queryValue || "").trim();
   if (!query) return res.redirect("/");
 
   let results = {};
+  let isSearchDown = false;
 
   try {
     results = await fetchYouTubeResults(query);
@@ -100,12 +102,26 @@ app.get("/search", async function(req, res, next) {
       Object.assign(results, spotifyResults);
     }
   } catch (error) {
-    return next(error);
+    // YouTube allows 100 searches a day, and each query here uses two or three of them.
+    // The error object also holds the API key, so only its status is logged.
+    console.error("YouTube search failed: " + (error.response ? error.response.status : error.message));
+    isSearchDown = true;
+    results = handPicked;
+  }
+
+  if (isSearchDown) {
+    res.status(503).set("Cache-Control", "no-store");
+  } else if (!isSpotifyEnabled) {
+    // Netlify keeps each results page for a week, so a repeated query uses none of the daily searches.
+    res.set("Cache-Control", "public, max-age=0, must-revalidate");
+    res.set("Netlify-CDN-Cache-Control", "public, durable, max-age=604800");
+    res.set("Netlify-Vary", "query=queryValue");
   }
 
   res.render("results", {
     query: query,
-    user: req.user,
+    user: isSearchDown ? undefined : req.user,
+    isSearchDown: isSearchDown,
 
     ytQueryEjs: results.ytQueryAppJs,
     ytCoverUniqueEjs: results.ytCoverUniqueAppJs,

@@ -33,6 +33,12 @@
       <a class="loginPrompt" href="auth/spotify"><em>Login with Spotify for better results.</em></a>
       <% } %>
 
+      <% if (isSearchDown) { %>
+      <p class="notice">Search is resting. One Music gets about 33 new searches a day from YouTube, and today's have most likely run out. They return at midnight Pacific Time. Until then, here is the song from the 2021 screenshots.</p>
+      <% } else if (!ytQueryEjs.length && !ytCoverUniqueEjs.length && !ytLiveUniqueEjs.length) { %>
+      <p class="notice">Nothing found for "<%= query %>". Try the name of a song or an artist.</p>
+      <% } %>
+
       <div class="nowPlayingContainer"></div>
 
       <!-- Spotify results exist only for a logged in user. -->

@@ -120,6 +120,14 @@ a.loginPrompt:active {
   text-decoration: underline;
 }
 
+/* Styling the message for an empty or unavailable search */
+.notice {
+  color: hsl(0, 0%, 73%);
+  font-family: 'Roboto Slab', serif;
+  font-size: 0.85rem;
+  line-height: 1.5;
+}
+
 /* [Responsive] Now Playing [Widget]*/
 .nowPlayingYt {
    position: relative;

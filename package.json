@@ -1,26 +1,30 @@
 {
   "name": "one-music",
-  "version": "1.0.0",
+  "version": "3.0.0",
   "description": "One-stop music search and play.",
   "main": "app.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "start": "node app.js",
+    "dev": "node --env-file=.env --watch app.js",
+    "test": "node --test"
   },
   "author": "Varun Chawla",
-  "license": "ISC",
+  "license": "MIT",
   "dependencies": {
-    "axios": "^0.21.1",
-    "body-parser": "^1.19.0",
-    "cookie-session": "^1.4.0",
-    "ejs": "^3.1.6",
-    "express": "^4.17.1",
-    "he": "^1.2.0",
-    "mongoose": "^5.12.13",
-    "nodemon": "^2.0.12",
-    "passport": "^0.4.1",
-    "passport-spotify": "^2.0.0"
+    "@netlify/aws-lambda-compat": "3.0.1",
+    "axios": "1.23.0",
+    "body-parser": "1.20.9",
+    "cookie-session": "2.1.1",
+    "ejs": "7.0.2",
+    "express": "4.22.3",
+    "he": "1.2.0",
+    "mongoose": "9.13.6",
+    "passport": "0.7.0",
+    "passport-spotify": "2.0.0",
+    "serverless-http": "4.0.0"
   },
-  "devDependencies": {
-    "ejs-lint": "^1.2.0"
+  "private": true,
+  "engines": {
+    "node": ">=22.12.0"
   }
 }

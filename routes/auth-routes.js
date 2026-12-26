@@ -1,17 +1,12 @@
 const router = require("express").Router();
 const passport = require("passport");
-// const cron = require("node-cron");
-
-// We don't need the following.
-// // Login Choices Page
-// router.get("/", (req, res) => {
-//   res.render("");
-// });
 
 // Authenticating Logout
-router.get("/logout", (req,res) => {
-  req.logout();
-  res.redirect("/");
+router.get("/logout", (req, res, next) => {
+  req.logout((err) => {
+    if (err) return next(err);
+    res.redirect("/");
+  });
 });
 
 // Authorize with Spotify
@@ -21,7 +16,6 @@ router.get("/spotify", passport.authenticate("spotify", {
 
 // Callback URI for Spotify to redirect to
 router.get("/spotify/redirect", passport.authenticate("spotify"), (req, res) => {
-  // res.send("You have reached the callback URI. " + req.user);
   res.redirect("/");
 })
 

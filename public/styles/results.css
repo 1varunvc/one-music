@@ -150,7 +150,7 @@ a.loginPrompt:active {
    padding-top: 121%; /* 15:19 Aspect Ratio (divide 19 by 15 = 1.26666666667) */
 }
 
-iframe {
+.nowPlayingContainer iframe {
   position: absolute;
   top: 0;
   left: 0;

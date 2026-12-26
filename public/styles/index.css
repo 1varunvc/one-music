@@ -46,7 +46,7 @@ body {
 
 .storyLink {
   position: absolute;
-  top: 94%;
+  top: 84%;                                                /* Netlify shows a badge in the bottom right corner. */
   left: 50%;
   transform: translate(-50%, -50%);
 }
@@ -359,6 +359,10 @@ a.logout:active {
 }
 
 @media screen and (min-width: 800px) {
+  .storyLink {
+    top: 94%;
+  }
+
   .logoImg {
     width: 20rem;
   }

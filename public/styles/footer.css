@@ -3,7 +3,13 @@
   flex-wrap: wrap;
   justify-content: center;
   gap: 0.5rem 1.5rem;
-  margin: 1.5rem 0;
+  margin: 1.5rem 0 5rem;                                   /* Netlify shows a badge in the bottom right corner. */
+}
+
+@media screen and (min-width: 800px) {
+  .footerLinks {
+    margin-bottom: 1.5rem;
+  }
 }
 
 .footerLinks a {

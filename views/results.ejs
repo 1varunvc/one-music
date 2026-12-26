@@ -7,22 +7,22 @@
   <title>One Music</title>
   <link rel="preconnect" href="https://fonts.gstatic.com">
   <link href="https://fonts.googleapis.com/css2?family=Roboto+Slab:wght@400&family=Roboto:wght@300;400;500;700;900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./styles/results.css">
-  <link rel="stylesheet" href="./styles/footer.css">
-  <link rel="icon" href="img/logo/one_music-short-4.0.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/styles/results.css">
+  <link rel="stylesheet" href="/styles/footer.css">
+  <link rel="icon" href="/img/logo/one_music-short-4.0.svg" type="image/svg+xml">
 </head>
 
 <body>
 
   <section class="bodyContainer">
 
-    <a href="/"><img class="logo" src="./img/logo/one_music-short-4.0.svg" alt="One Music"></a>
+    <a href="/"><img class="logo" src="/img/logo/one_music-short-4.0.svg" alt="One Music"></a>
 
     <!-- GET request to fetch data related to queryValue.  -->
     <form class="searchForm" action="/search" method="get">
       <div class="searchInputContainer">
-        <input class="searchInput" id="queryId" type="search" name="queryValue" placeholder="Search" autocomplete="off" value="<%= query %>" required>
-        <button class="searchButton" type="submit">
+        <input class="searchInput" id="queryId" type="search" name="queryValue" placeholder="Search" aria-label="Search for a song or an artist" autocomplete="off" value="<%= query %>" required>
+        <button class="searchButton" type="submit" aria-label="Search">
           &#5125;&#xFE0E;
         </button>
       </div>
@@ -31,11 +31,11 @@
     <section class="contentContainer">
 
       <% if (!user && isSpotifyEnabled) { %>
-      <a class="loginPrompt" href="auth/spotify"><em>Login with Spotify for better results.</em></a>
+      <a class="loginPrompt" href="/auth/spotify"><em>Login with Spotify for better results.</em></a>
       <% } %>
 
       <% if (isSearchDown) { %>
-      <p class="notice">Search is resting. One Music gets about 33 new searches a day from YouTube, and today's have most likely run out. They return at midnight Pacific Time. Until then, here is the song from the 2021 screenshots.</p>
+      <p class="notice">Search is resting. One Music gets about 33 new searches a day from YouTube. If today's have run out, they return at midnight Pacific Time. In the meantime, here is the song from the 2021 screenshots.</p>
       <% } else if (!ytQueryEjs.length && !ytCoverUniqueEjs.length && !ytLiveUniqueEjs.length) { %>
       <p class="notice">Nothing found for "<%= query %>". Try the name of a song or an artist.</p>
       <% } %>
@@ -158,7 +158,7 @@
     <section class="footer">
 
       <% if (user) { %>
-        <a class="logout" href="auth/logout">Logout</a>
+        <a class="logout" href="/auth/logout">Logout</a>
       <% } %>
 
       <hr>
@@ -171,7 +171,7 @@
 
   <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
   <script src="https://ajax.googleapis.com/ajax/libs/jqueryui/1.13.2/jquery-ui.min.js"></script>
-  <script src="./js/results.js"></script>
+  <script src="/js/results.js"></script>
 
 </body>
 

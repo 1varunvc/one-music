@@ -377,8 +377,8 @@ async function fetchSpotifyResults(query, accessToken) {
 
             // }
         }).catch((error) => {
-        console.error(error);
-        console.log("Status '" + error.response.status + "': " + error.response.statusText);
+        // The error object also holds the user's access token, so only its status is logged.
+        console.error("Spotify search failed: " + (error.response ? error.response.status : error.message));
         // if(error.response.status == 401) {
         //   res.send("Access token expired. Please open the website again and login.")
         // }

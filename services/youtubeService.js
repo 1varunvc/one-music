@@ -8,9 +8,7 @@ const LIVE = /\blive\b/gi;
 
 // This function GETs data, parses it, and returns one object for each video.
 async function ytAxiosGetFunc(query, maxResults) {
-    const ytResponse = await axios({
-        url: "https://www.googleapis.com/youtube/v3/search",
-        method: "get",
+    const ytResponse = await axios.get("https://www.googleapis.com/youtube/v3/search", {
         params: {
             key: keys.google.apiKey,
             part: "snippet",

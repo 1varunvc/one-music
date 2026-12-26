@@ -9,7 +9,7 @@ export default withLambda(serverless(app));
 export const config = {
   path: "/*",
   preferStatic: true,
-  // One visitor cannot use up the 100 daily YouTube searches in a burst.
+  // This slows down a visitor who sends many searches at once. YouTube allows 100 a day for everyone together.
   rateLimit: {
     windowLimit: 20,
     windowSize: 60,

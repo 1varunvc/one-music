@@ -135,7 +135,7 @@ To switch Spotify on, fill in the other four values in `.env` as well. They are 
 ## Known Limits
 
 - YouTube allows 100 searches a day, which is about 33 new queries. After that, the site shows the song from the screenshots until midnight Pacific Time. Results are kept for a week, so a repeated query does not count.
-- Google may switch off a key that is unused for 90 days. The site then shows the same song instead of search results.
+- Google may switch off a key that is unused for 90 days, so a scheduled function runs one search a month. If the key is switched off anyway, the site shows the same song instead of search results.
 - The Spotify results have not been updated since 2021 and are not tested against the current Spotify service.
 - This repository is complete and no longer maintained.
 

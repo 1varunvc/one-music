@@ -4,7 +4,13 @@ import { withLambda } from "@netlify/aws-lambda-compat";
 import serverless from "serverless-http";
 import app from "../../app.js";
 
-export default withLambda(serverless(app));
+// Netlify asks with this header whether its old copy of a page is still correct. Express would answer 304 (not modified),
+// which withLambda cannot send, so the full page is always sent.
+const prepareRequest = (req) => {
+  delete req.headers["if-none-match"];
+};
+
+export default withLambda(serverless(app, { request: prepareRequest }));
 
 export const config = {
   path: "/*",

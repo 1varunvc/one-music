@@ -135,3 +135,15 @@ test("the monthly search uses one search, and a failure does not log the key", a
     assert.strictEqual(log.mock.calls[0].arguments[0], "The monthly search found 1 videos.");
     assert.deepStrictEqual(errorLog.mock.calls[0].arguments, ["The monthly search failed: 403"]);
 });
+
+test("the Netlify function answers a check of an old page with the full page", async () => {
+    const {default: handler} = await import("../netlify/functions/app.js");
+    answers = {"song": [video("top1", "Artist")]};
+    const ask = (headers) => handler(new Request("https://one-music.test/search?queryValue=song", {headers: headers}), {});
+
+    const first = await ask({});
+    const second = await ask({"if-none-match": first.headers.get("etag")});
+
+    assert.strictEqual(second.status, 200);
+    assert.match(await second.text(), /data-youtube-id="top1"/);
+});

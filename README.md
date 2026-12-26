@@ -124,7 +124,7 @@ One Music needs Node.js 22.12 or later and a key for the [YouTube Data API v3](h
 
 To switch Spotify on, fill in the other four values in `.env` as well. They are the client ID and secret of a Spotify app, the address of a MongoDB database, and any long random text for `COOKIE_KEY`. The Spotify app also needs `http://127.0.0.1:3000/auth/spotify/redirect` as a redirect address, and the login works only when the app is opened at `http://127.0.0.1:3000`.
 
-`netlify.toml` and `netlify/functions/app.js` run the same app on Netlify.
+`netlify.toml` and the functions in `netlify/functions` run the same app on Netlify.
 
 ## Versions
 

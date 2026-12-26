@@ -1,0 +1,26 @@
+body {
+  background-color: black;
+  color: hsl(0, 0%, 80%);
+  font-family: 'Roboto Slab', serif;
+  line-height: 1.6;
+  max-width: 40rem;
+  margin: 0 auto;
+  padding: 1rem;
+}
+
+.logo {
+  height: 2.5rem;
+}
+
+h1, h2, a {
+  color: white;
+}
+
+h2 {
+  font-size: 1.1rem;
+  margin-top: 2rem;
+}
+
+li {
+  margin-bottom: 0.8rem;
+}

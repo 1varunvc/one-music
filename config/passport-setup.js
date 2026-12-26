@@ -23,7 +23,6 @@ passport.use(
     callbackURL: "/auth/spotify/redirect"
   }, (accessToken, refreshToken, expires_in, profile, done) => {
     // Passport callback function
-    console.log("Reached Passport callback function, inside of 'passport-setup.js'.");
 
     // Check if user already exists in our database or if there is need to create a new one.
     User.findOneAndUpdate({
@@ -34,12 +33,9 @@ passport.use(
           refreshToken: refreshToken
         }
       }, {
-        new: true,
-        useFindAndModify: false
+        new: true
       }).then((existingUser) => {
         if (existingUser) {
-          console.log("User already exists in database. Latest record:");
-          console.log(existingUser);
           done(null, existingUser);
         } else {
           new User({
@@ -49,11 +45,9 @@ passport.use(
             accessToken: accessToken,
             refreshToken: refreshToken
           }).save().then((newUser) => {
-            console.log("New user created:");
-            console.log(newUser);
             done(null, newUser);
           }).catch((err) => {
-            console.log("Error occured: " + err);
+            done(err);
           })
         }
       })

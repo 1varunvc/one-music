@@ -76,7 +76,7 @@ body {
 }
 
 /* The red-effect on 'focus' and 'hover' */
-.searchInputContainer:focus, .searchInputContainer:hover {
+.searchInputContainer:focus-within, .searchInputContainer:hover {
   border-color: rgb(255, 0, 0);
   border-color: hsla(0, 100%, 50%, 0.6);
   outline: 0;
@@ -92,6 +92,10 @@ body {
  .searchButton, .searchInput{
    outline: 0;
  }
+
+.searchButton:focus-visible {
+  outline: 2px solid hsla(0, 100%, 50%, 0.6);
+}
 
 [type="search"]::-webkit-search-cancel-button, [type="search"]::-webkit-search-decoration {
   margin: 0 0.1rem 0 0.5rem;
@@ -120,12 +124,22 @@ a.loginPrompt:active {
   text-decoration: underline;
 }
 
+/* Styling the message for an empty or unavailable search */
+.notice {
+  color: hsl(0, 0%, 73%);
+  font-family: 'Roboto Slab', serif;
+  font-size: 0.85rem;
+  line-height: 1.5;
+}
+
 /* [Responsive] Now Playing [Widget]*/
 .nowPlayingYt {
    position: relative;
    overflow: hidden;
    width: 100%;
    padding-top: 56.25%; /* 16:9 Aspect Ratio (divide 9 by 16 = 0.5625) */
+   box-sizing: border-box;
+   min-height: 200px;   /* YouTube does not allow a smaller player. */
 }
 
 /* [Responsive] Now Playing [Widget]*/
@@ -150,6 +164,7 @@ iframe {
 .item {
   display: flex;
   align-items: center;
+  cursor: pointer;
 }
 
 .itemInfo {
@@ -246,25 +261,6 @@ hr {
   width: 1rem;
   margin-top: 0.4rem;
   border-width: 1px 0 0 0;
-}
-
-.downloads {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-/* .pwa {
-  height: 2.204rem;
-} */
-
-.googlePlay {
-  height: 3.335rem;
-}
-
-.appStore {
-  height: 2.31rem;
-  margin-top: 0.04rem;
 }
 
 /* Extending Compatibility */

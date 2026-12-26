@@ -1,0 +1,10 @@
+[build]
+  publish = "public"
+  functions = "netlify/functions"
+
+[build.environment]
+  NODE_VERSION = "24"
+
+# Express reads the templates from disk while it runs, so they have to be packed with the function.
+[functions]
+  included_files = ["views/**"]

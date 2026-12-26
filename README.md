@@ -20,7 +20,9 @@ It took two months to build. The first went into the backend, where two very dif
 
 The project later caught the interest of an interviewer at 3Pillar and led to a job there.
 
-Its backend was never designed to grow, so the ideas that followed went into a new project, [Snyder](https://github.com/1varunvc/snyder). One Music stays online as the place where it all started.
+Its backend was never designed to grow, so the ideas that followed went into a new project, [Snyder](https://github.com/1varunvc/snyder).
+
+One Music itself is kept the way an early drawing is kept: as it was made. Repairs keep it running, but its look and its ideas are still those of 2021.
 
 ## Features
 
@@ -85,7 +87,7 @@ To switch Spotify on, fill in the other four values in `.env` as well. They are 
 
 - [v1.0.0](https://github.com/1varunvc/one-music/releases/tag/v1.0.0) from June 2021 has the backend only.
 - [v2.0.0](https://github.com/1varunvc/one-music/releases/tag/v2.0.0) from July 2021 is the original app.
-- v3.0.0 is the version on the live site. It repairs the app so that it can stay online, and adds the story on the home page.
+- [v3.0.0](https://github.com/1varunvc/one-music/releases/tag/v3.0.0) is the version on the live site. It repairs the app so that it can stay online, and adds the story on the home page.
 
 ## Known Limits
 

@@ -1,0 +1,19 @@
+.footerLinks {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem 1.5rem;
+  margin: 1.5rem 0;
+}
+
+.footerLinks a {
+  color: hsl(0, 0%, 60%);
+  font-family: 'Roboto Slab', serif;
+  font-size: 0.75rem;
+  text-decoration: none;
+}
+
+.footerLinks a:hover, .footerLinks a:focus {
+  color: hsl(0, 0%, 86.7%);
+  text-decoration: underline;
+}

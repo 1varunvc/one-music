@@ -134,6 +134,8 @@ a.loginPrompt:active {
    overflow: hidden;
    width: 100%;
    padding-top: 56.25%; /* 16:9 Aspect Ratio (divide 9 by 16 = 0.5625) */
+   box-sizing: border-box;
+   min-height: 200px;   /* YouTube does not allow a smaller player. */
 }
 
 /* [Responsive] Now Playing [Widget]*/
@@ -255,25 +257,6 @@ hr {
   width: 1rem;
   margin-top: 0.4rem;
   border-width: 1px 0 0 0;
-}
-
-.downloads {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-/* .pwa {
-  height: 2.204rem;
-} */
-
-.googlePlay {
-  height: 3.335rem;
-}
-
-.appStore {
-  height: 2.31rem;
-  margin-top: 0.04rem;
 }
 
 /* Extending Compatibility */

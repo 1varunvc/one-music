@@ -1,0 +1,138 @@
+/* The story below the search on the home page. This is a mobile-first design. */
+.story {
+  font-family: 'Roboto Slab', serif;
+  max-width: 60rem;
+  margin: 0 auto;
+  padding: 4rem 1rem 2rem;
+}
+
+.storyHeading {
+  font-size: 1.4rem;
+  line-height: 1.4;
+  text-align: center;
+  margin: 0 auto 1rem;
+  max-width: 40rem;
+}
+
+.storyIntro {
+  color: hsl(0, 0%, 73%);
+  line-height: 1.6;
+  text-align: center;
+  text-wrap: balance;
+  margin: 0 auto 2.5rem;
+  max-width: 34rem;
+}
+
+.storyCards {
+  display: grid;
+  grid-gap: 1rem;
+  grid-template-columns: 1fr;
+}
+
+.storyCard {
+  position: relative;
+  overflow: hidden;
+  background-color: hsl(0, 0%, 8.2%);
+  border-radius: 12px;
+  padding: 1.75rem 1.25rem 1.25rem;
+  transition: transform 0.6s ease-out, opacity 0.6s ease-out;
+}
+
+/* The stripes of the play button in the logo. They are drawn across the card as it arrives. */
+.storyCard::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 5px;
+  background: linear-gradient(to right, #f44336 0 14.3%, #ff9800 0 28.6%, #ffc107 0 42.9%, #4caf50 0 57.1%, #2196f3 0 71.4%, #3f51b5 0 85.7%, #9c27b0 0);
+  transform-origin: left;
+  transition: transform 0.9s ease-out 0.3s;
+}
+
+.storyCard.isWaiting {
+  opacity: 0;
+  transform: translateY(3rem);
+}
+
+.storyCard.isWaiting::before {
+  transform: scaleX(0);
+}
+
+.storyCard h3 {
+  font-size: 1.1rem;
+  margin: 0 0 0.6rem;
+}
+
+.storyCard p {
+  color: hsl(0, 0%, 80%);
+  font-size: 0.9rem;
+  line-height: 1.6;
+  margin: 0;
+}
+
+.storyCard a {
+  display: inline-block;
+  color: white;
+  font-size: 0.9rem;
+  margin-top: 0.8rem;
+}
+
+/* The screenshot is tall, so the card shows the top of it and moves down to the rest on hover. */
+.storyImage {
+  height: 15rem;
+  overflow: hidden;
+  border-radius: 8px;
+  margin-bottom: 1rem;
+}
+
+.storyImage img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+  transition: object-position 4s ease-in-out;
+}
+
+.storyCard:hover .storyImage img {
+  object-position: bottom;
+}
+
+@media screen and (min-width: 700px) {
+  .storyHeading {
+    font-size: 1.8rem;
+  }
+
+  .storyCards {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .storyCard {
+    padding: 2rem 1.75rem 1.75rem;
+  }
+
+  /* The screenshot stands beside the three other cards. */
+  .storyCardImage {
+    display: flex;
+    flex-direction: column;
+    grid-column: 2;
+    grid-row: 1 / span 3;
+  }
+
+  .storyImage {
+    flex: 1 0 24rem;
+    height: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .storyCard, .storyCard::before, .storyImage img {
+    transition: none;
+  }
+
+  .storyCard:hover .storyImage img {
+    object-position: top;
+  }
+}

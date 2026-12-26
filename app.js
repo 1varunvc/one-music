@@ -83,6 +83,10 @@ app.get("/", function(req, res) {
   });
 });
 
+app.get("/privacy", function(req, res) {
+  res.render("privacy");
+});
+
 // The data that server should GET when the GET request is sent by the client, upon entering the search queryValue, in the search bar (form).
 app.get("/search", async function(req, res) {
 

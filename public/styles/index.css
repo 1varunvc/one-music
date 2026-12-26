@@ -7,6 +7,11 @@ body {
 }
 
 /* Locating all the elements */
+.home {
+  position: relative;
+  height: calc(100vh - 16px);                              /* The body has a margin of 8px on each side. */
+}
+
 .logoSearchLogin {
   position: absolute;
   top: 42%;
@@ -39,14 +44,11 @@ body {
   justify-content: center;
 }
 
-.downloads {
+.storyLink {
   position: absolute;
-  top: 95%;
+  top: 94%;
   left: 50%;
   transform: translate(-50%, -50%);
-  display: flex;
-  align-items: center;
-  justify-content: center;
 }
 
 /* Sizing and decorating all the elements */
@@ -91,17 +93,20 @@ body {
   border-radius: 50%;
 }
 
-.pwa {
-  height: 2.204rem;
+.storyLink {
+  color: rgb(128,128,128);
+  color: hsl(0, 0%, 60%);
+  font-family: 'Roboto Slab', serif;
+  font-size: 0.8rem;
+  line-height: 1.6;
+  text-align: center;
+  text-decoration: none;
+  white-space: nowrap;
 }
 
-.googlePlay {
-  height: 3.335rem;
-}
-
-.appStore {
-  height: 2.31rem;
-  margin-top: 0.04rem;
+.storyLink:hover, .storyLink:focus {
+  color: rgb(221, 221, 221);
+  color: hsl(0, 0%, 86.7%);
 }
 
 a.logout {

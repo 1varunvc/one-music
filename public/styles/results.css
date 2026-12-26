@@ -186,6 +186,18 @@ a.loginPrompt:active {
   font-weight: 900;
 }
 
+/* YouTube allows this logo from a height of 20px. */
+.youtubeLogo {
+  float: right;
+  margin-top: 2rem;
+}
+
+.youtubeLogo img {
+  display: block;
+  width: auto;
+  height: 24px;
+}
+
 .item {
   margin-bottom: 0.6rem;
   border-radius: 1.5px;

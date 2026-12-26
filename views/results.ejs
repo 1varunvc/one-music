@@ -96,9 +96,10 @@
 
       <% } %>
 
-      <%- include("partials/youtubeSection", {heading: "Watch", videos: ytQueryEjs}) %>
+      <!-- YouTube asks for its logo beside its results. Next to Spotify results, every YouTube section needs one. -->
+      <%- include("partials/youtubeSection", {heading: "Watch", videos: ytQueryEjs, hasLogo: true}) %>
 
-      <%- include("partials/youtubeSection", {heading: "Covers", videos: ytCoverUniqueEjs}) %>
+      <%- include("partials/youtubeSection", {heading: "Covers", videos: ytCoverUniqueEjs, hasLogo: Boolean(user)}) %>
 
       <% if (user) { %>
 
@@ -131,7 +132,7 @@
 
       <% } %>
 
-      <%- include("partials/youtubeSection", {heading: "Live", videos: ytLiveUniqueEjs}) %>
+      <%- include("partials/youtubeSection", {heading: "Live", videos: ytLiveUniqueEjs, hasLogo: Boolean(user)}) %>
 
       <% if (user) { %>
 

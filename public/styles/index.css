@@ -46,7 +46,7 @@ body {
 
 .storyLink {
   position: absolute;
-  top: 84%;                                                /* Netlify shows a badge in the bottom right corner. */
+  top: 84%;                                                /* Netlify can show a badge in the bottom right corner. */
   left: 50%;
   transform: translate(-50%, -50%);
 }

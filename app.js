@@ -26,6 +26,7 @@ app.use(express.static("public"));
 
 // ejs view engine has been used to use app.js variables into the output ejs file.
 app.set('view engine', 'ejs');
+app.engine("ejs", require("ejs").renderFile);
 
 // Spotify needs a login, and the login needs a database. Without all of these keys, One Music searches YouTube only.
 const isSpotifyEnabled = Boolean(keys.spotify.clientID && keys.spotify.clientSecret && keys.mongoDb.dbURI && keys.session.cookieKey);
@@ -49,6 +50,15 @@ if (isSpotifyEnabled) {
     keys: [keys.session.cookieKey]
   }))
 
+  // passport calls these two functions on every login and logout, and cookie-session does not have them.
+  app.use(function(req, res, next) {
+    if (req.session) {
+      req.session.regenerate = (done) => done();
+      req.session.save = (done) => done();
+    }
+    next();
+  });
+
   // Initialize passport for cookieSession
   app.use(passport.initialize());
   app.use(passport.session());
@@ -57,10 +67,7 @@ if (isSpotifyEnabled) {
   app.use("/auth", require("./routes/auth-routes"));
 
   // Connecting to monogoDb Atlas
-  mongoose.connect(keys.mongoDb.dbURI, {
-    useNewUrlParser: true,
-    useUnifiedTopology: true
-  }).then(() => {
+  mongoose.connect(keys.mongoDb.dbURI).then(() => {
     console.log("Connected to mongoDb Atlas.")
   }).catch((error) => {
     console.error("Could not connect to mongoDb Atlas: " + error.message);

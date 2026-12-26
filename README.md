@@ -8,23 +8,19 @@
 
 [Open the App](https://one-music-varun.netlify.app) | [The Story](#the-story) | [Screenshots](#screenshots-from-2021) | [Setup](#setup) | [Snyder, the Rewrite](https://github.com/1varunvc/snyder)
 
-<img src="Documentation/samples/Desktop/Screenshot%202021-07-15%20at%2002-27-56%20One%20Music.png" alt="One Music in 2021, with Spotify results under Listen and Albums, and YouTube results under Watch, Live, and Cover" width="720">
+<img src="Documentation/screenshots/desktop-youtube.jpg" alt="One Music in 2021, with a YouTube video playing above the search results" width="720">
 
 </div>
 
 ## The Story
 
-One Music is what actually got me interested in programming.
+One Music began in 2021 as a college project, with one idea: a single search box for both Spotify and YouTube.
 
-It took a month of 12 hours a day, 7 days a week, to write the backend. I couldn't sleep at night, thinking of links and solutions. Then I slowed down and spent the second month building the frontend at a healthier pace. By the end of it, I could replicate the structure and styling of a simpler UI in a few hours.
+It took two months to build. The first went into the backend, where two very different services had to answer the same search. The second went into the interface, designed for phones first and then for larger screens. Most of the skills were picked up along the way, from tutorials and from patient answers on Stack Overflow. What started as bare bricks slowly became a house worth living in.
 
-I went head first into the project without any formal training, which I still think is the right way. Stack Overflow was my only guide. I would draft a question, wait for a response, and reply immediately so that the person answering did not become inactive.
+The project later caught the interest of an interviewer at 3Pillar and led to a job there.
 
-I was meant to present One Music as my major project at the end of those two months. It did not even impress the external examiner enough for a 10 out of 10. I was also building it for my resume, to help with placements, and it did. For about a month and a half I was sitting in up to three interviews or exams a day. Then one interviewer took a real interest in this project, and that is how I was hired at 3Pillar.
-
-I had a lot of "aha" moments and genuinely loved working on it. I saw it go from "a house in construction with just bricks" to "a house that looks good and is functional". Coding felt like art, where code was my paintbrush and a browser's webpage was my canvas.
-
-The backend's design made it hard to add anything new, so I later started again with [Snyder](https://github.com/1varunvc/snyder).
+Its backend was never designed to grow, so the ideas that followed went into a new project, [Snyder](https://github.com/1varunvc/snyder). One Music stays online as the place where it all started.
 
 ## Features
 
@@ -49,54 +45,13 @@ The live site searches YouTube only. Spotify now limits a hobby app to five list
 
 ## Screenshots from 2021
 
-These are the screenshots from the [v2.0.0 release](https://github.com/1varunvc/one-music/releases/tag/v2.0.0), with Spotify and YouTube working together.
-
-### Desktop
+The original app, with Spotify and YouTube working together:
 
 <p align="center">
-  <img src="Documentation/samples/Desktop/Screenshot%202021-07-15%20at%2002-14-12%20One%20Music.png" alt="Desktop: home page with the Spotify login" width="32%" align="top">
-  <img src="Documentation/samples/Desktop/Screenshot%202021-07-15%20at%2002-15-16%20One%20Music.png" alt="Desktop: home page after logging in" width="32%" align="top">
-  <img src="Documentation/samples/Desktop/Screenshot%202021-07-15%20at%2002-15-34%20One%20Music.png" alt="Desktop: home page with a query typed in" width="32%" align="top">
-</p>
-
-<p align="center">
-  <img src="Documentation/samples/Desktop/Screenshot%202021-07-15%20at%2002-27-56%20One%20Music.png" alt="Desktop: results for a song" width="19%" align="top">
-  <img src="Documentation/samples/Desktop/Screenshot%202021-07-15%20at%2002-29-38%20One%20Music.png" alt="Desktop: a Spotify song ready to play" width="19%" align="top">
-  <img src="Documentation/samples/Desktop/Screenshot%202021-07-15%20at%2002-33-07%20One%20Music.png" alt="Desktop: a YouTube video ready to play" width="19%" align="top">
-  <img src="Documentation/samples/Desktop/Screenshot%202021-07-15%20at%2002-35-39%20One%20Music.png" alt="Desktop: a Spotify song playing" width="19%" align="top">
-  <img src="Documentation/samples/Desktop/Screenshot%202021-07-15%20at%2002-39-47%20One%20Music.png" alt="Desktop: a YouTube video playing" width="19%" align="top">
-</p>
-
-### Tablet
-
-<p align="center">
-  <img src="Documentation/samples/Tablet/Screenshot%202021-07-15%20at%2002-41-10%20One%20Music.png" alt="Tablet: home page with the Spotify login" width="32%" align="top">
-  <img src="Documentation/samples/Tablet/Screenshot%202021-07-15%20at%2002-41-31%20One%20Music.png" alt="Tablet: home page after logging in" width="32%" align="top">
-  <img src="Documentation/samples/Tablet/Screenshot%202021-07-15%20at%2002-42-03%20One%20Music.png" alt="Tablet: home page with a query typed in" width="32%" align="top">
-</p>
-
-<p align="center">
-  <img src="Documentation/samples/Tablet/Screenshot%202021-07-15%20at%2002-28-56%20One%20Music.png" alt="Tablet: results for a song" width="19%" align="top">
-  <img src="Documentation/samples/Tablet/Screenshot%202021-07-15%20at%2002-32-08%20One%20Music.png" alt="Tablet: a YouTube video ready to play" width="19%" align="top">
-  <img src="Documentation/samples/Tablet/Screenshot%202021-07-15%20at%2002-32-34%20One%20Music.png" alt="Tablet: a Spotify song ready to play" width="19%" align="top">
-  <img src="Documentation/samples/Tablet/Screenshot%202021-07-15%20at%2002-36-46%20One%20Music.png" alt="Tablet: a Spotify song playing" width="19%" align="top">
-  <img src="Documentation/samples/Tablet/Screenshot%202021-07-15%20at%2002-37-39%20One%20Music.png" alt="Tablet: a YouTube video playing" width="19%" align="top">
-</p>
-
-### Phone
-
-<p align="center">
-  <img src="Documentation/samples/Mobile/Screenshot%202021-07-15%20at%2002-44-19%20One%20Music.png" alt="Mobile: home page with the Spotify login" width="24%" align="top">
-  <img src="Documentation/samples/Mobile/Screenshot%202021-07-15%20at%2002-44-26%20One%20Music.png" alt="Mobile: home page after logging in" width="24%" align="top">
-  <img src="Documentation/samples/Mobile/Screenshot%202021-07-15%20at%2002-44-55%20One%20Music.png" alt="Mobile: home page with a query typed in" width="24%" align="top">
-  <img src="Documentation/samples/Mobile/Screenshot%202021-07-15%20at%2002-45-10%20One%20Music.png" alt="Mobile: results for a song" width="24%" align="top">
-</p>
-
-<p align="center">
-  <img src="Documentation/samples/Mobile/Screenshot%202021-07-15%20at%2002-45-18%20One%20Music.png" alt="Mobile: a Spotify song ready to play" width="24%" align="top">
-  <img src="Documentation/samples/Mobile/Screenshot%202021-07-15%20at%2002-45-35%20One%20Music.png" alt="Mobile: a YouTube video ready to play" width="24%" align="top">
-  <img src="Documentation/samples/Mobile/Screenshot%202021-07-15%20at%2002-47-23%20One%20Music.png" alt="Mobile: a Spotify song asking for the Spotify app" width="24%" align="top">
-  <img src="Documentation/samples/Mobile/Screenshot%202021-07-15%20at%2002-49-15%20One%20Music.png" alt="Mobile: a YouTube video playing" width="24%" align="top">
+  <img src="Documentation/screenshots/phone-home.jpg" alt="Phone: home page" width="24%">
+  <img src="Documentation/screenshots/phone-results.jpg" alt="Phone: results from Spotify and YouTube" width="24%">
+  <img src="Documentation/screenshots/phone-spotify.jpg" alt="Phone: a Spotify song in the player" width="24%">
+  <img src="Documentation/screenshots/phone-youtube.jpg" alt="Phone: a YouTube video in the player" width="24%">
 </p>
 
 ## The Logo
@@ -134,17 +89,17 @@ To switch Spotify on, fill in the other four values in `.env` as well. They are 
 
 ## Known Limits
 
-- YouTube allows 100 searches a day, which is about 33 new queries. After that, the site shows the song from the screenshots until midnight Pacific Time. Results are kept for a week, so a repeated query does not count.
-- Google may switch off a key that is unused for 90 days, so a scheduled function runs one search a month. If the key is switched off anyway, the site shows the same song instead of search results.
+- YouTube allows 100 searches a day, which is about 33 new queries. After that, the site shows a few hand-picked videos until midnight Pacific Time. Results are kept for a week, so a repeated query does not count.
+- Google may switch off a key that is unused for 90 days, so a scheduled function runs one search a month. If the key is switched off anyway, the site shows the same videos instead of search results.
 - The Spotify results have not been updated since 2021 and are not tested against the current Spotify service.
 - This repository is complete and no longer maintained.
 
 ## Credits
 
-- [The Complete Full-Stack Web Development Bootcamp](https://www.udemy.com/course/the-complete-web-development-bootcamp/) by Angela Yu taught me the fundamentals.
-- [Net Ninja](https://www.youtube.com/@NetNinja) taught me OAuth with a series on Passport.js.
-- [Fireship](https://www.youtube.com/@Fireship) taught me CSS Grid.
-- The people of [Stack Overflow](https://stackoverflow.com) answered my questions.
+- [The Complete Full-Stack Web Development Bootcamp](https://www.udemy.com/course/the-complete-web-development-bootcamp/) by Angela Yu covered the fundamentals.
+- [Net Ninja](https://www.youtube.com/@NetNinja) explained OAuth in a series on Passport.js.
+- [Fireship](https://www.youtube.com/@Fireship) explained CSS Grid.
+- The [Stack Overflow](https://stackoverflow.com) community answered the questions in between.
 
 ## License
 

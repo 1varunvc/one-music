@@ -1,6 +1,6 @@
 $(document).ready(function () {
     if ($(window).width() > 767) {
-        $(".logo").attr("src", "./img/logo/one_music-short-4.0-long-2.0.svg");
+        $(".logo").attr("src", "/img/logo/one_music-short-4.0-long-2.0.svg");
     }
 
     // Change the background when hovering over the search results.
@@ -37,6 +37,9 @@ $(document).ready(function () {
         $(".nowPlayingContainer").html(
             "<h3 class='itemHeading' style='padding-top: 1rem; margin-top: 0rem; margin-bottom: 1rem;'>Now Playing</h3>"
         ).append($("<div>").addClass(containerClass).append(iframe));
+
+        // Moving the focus lets a screen reader announce the player, and the next Tab goes into it.
+        $(".nowPlayingContainer .itemHeading").attr("tabindex", -1).trigger("focus");
 
         $('html, body').animate({
             scrollTop: $(".nowPlayingContainer").offset().top

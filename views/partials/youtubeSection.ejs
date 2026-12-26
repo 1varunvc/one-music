@@ -1,4 +1,7 @@
 <% if (videos.length > 0) { %>
+<% if (hasLogo) { %>
+<a class="youtubeLogo" href="https://www.youtube.com"><img src="/img/developed-with-youtube.png" width="496" height="61" alt="Developed with YouTube"></a>
+<% } %>
 <h3 class="itemHeading"><%= heading %></h3>
 <% videos.forEach((video) => { %>
 <div class="item" role="button" tabindex="0" data-youtube-id="<%= video.id %>">

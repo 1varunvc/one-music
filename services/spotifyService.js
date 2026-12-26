@@ -26,8 +26,8 @@ async function fetchSpotifyResults(query, accessToken) {
     let spotifyResult = "";
     // let spotifyTrackArtistResult = "";
 
+    let i = 0;
     let j = 0;
-    let k = 0;
 
     const br1C = "\x1b[36m%s\x1b[0m"
     const br2C = "\x1b[35m%s\x1b[0m"

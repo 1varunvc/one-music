@@ -10,7 +10,7 @@
   <link rel="icon" href="img/logo/one_music-short-4.0.svg" type="image/svg+xml">
 </head>
 
-<body onload="onPageLoad()">
+<body>
 
   <section class="logoSearchLogin">
 
@@ -33,6 +33,7 @@
 
       <a class="logout" href="auth/logout">Logout</a>
     <% } else { %>
+        <% if(isSpotifyEnabled) { %>
         <section class="login">
           <button class="loginButton" style="--content: 'Login with Spotify';" onclick="location.href='auth/spotify';">
             <div class="left"></div>
@@ -41,6 +42,7 @@
             <div class="right"></div>
           </button>
         </section>
+        <% } %>
 
       </section>
     <% } %>

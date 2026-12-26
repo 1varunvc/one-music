@@ -71,4 +71,4 @@ async function fetchYouTubeResults(query) {
     };
 }
 
-module.exports = {fetchYouTubeResults};
+module.exports = {fetchYouTubeResults, ytAxiosGetFunc};

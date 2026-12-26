@@ -118,3 +118,20 @@ test("a failed search shows the hand-picked songs and is not cached", async () =
     assert.match(page, /Look Up At The Stars \(Lyric Video\)/);
     assert.strictEqual(log.mock.calls[0].arguments.join(" ").includes("secret-key"), false);
 });
+
+test("the monthly search uses one search, and a failure does not log the key", async () => {
+    const {default: monthlySearch} = await import("../netlify/functions/monthly-search.js");
+    const log = mock.method(console, "log", () => {});
+    const errorLog = mock.method(console, "error", () => {});
+    answers = {"Look Up At The Stars": [video("1", "Shawn Mendes")]};
+
+    await monthlySearch();
+    mock.method(axios, "get", async () => {
+        throw Object.assign(new Error("Request failed"), {response: {status: 403}, config: {params: {key: "secret-key"}}});
+    });
+    await monthlySearch();
+
+    assert.deepStrictEqual(searches, [["Look Up At The Stars", 4]]);
+    assert.strictEqual(log.mock.calls[0].arguments[0], "The monthly search found 1 videos.");
+    assert.deepStrictEqual(errorLog.mock.calls[0].arguments, ["The monthly search failed: 403"]);
+});

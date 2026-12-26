@@ -54,49 +54,49 @@ These are the screenshots from the [v2.0.0 release](https://github.com/1varunvc/
 ### Desktop
 
 <p align="center">
-  <img src="Documentation/samples/Desktop/Screenshot%202021-07-15%20at%2002-14-12%20One%20Music.png" alt="Desktop: home page with the Spotify login" width="32%">
-  <img src="Documentation/samples/Desktop/Screenshot%202021-07-15%20at%2002-15-16%20One%20Music.png" alt="Desktop: home page after logging in" width="32%">
-  <img src="Documentation/samples/Desktop/Screenshot%202021-07-15%20at%2002-15-34%20One%20Music.png" alt="Desktop: home page with a query typed in" width="32%">
+  <img src="Documentation/samples/Desktop/Screenshot%202021-07-15%20at%2002-14-12%20One%20Music.png" alt="Desktop: home page with the Spotify login" width="32%" align="top">
+  <img src="Documentation/samples/Desktop/Screenshot%202021-07-15%20at%2002-15-16%20One%20Music.png" alt="Desktop: home page after logging in" width="32%" align="top">
+  <img src="Documentation/samples/Desktop/Screenshot%202021-07-15%20at%2002-15-34%20One%20Music.png" alt="Desktop: home page with a query typed in" width="32%" align="top">
 </p>
 
 <p align="center">
-  <img src="Documentation/samples/Desktop/Screenshot%202021-07-15%20at%2002-27-56%20One%20Music.png" alt="Desktop: results for a song" width="19%">
-  <img src="Documentation/samples/Desktop/Screenshot%202021-07-15%20at%2002-29-38%20One%20Music.png" alt="Desktop: a Spotify song ready to play" width="19%">
-  <img src="Documentation/samples/Desktop/Screenshot%202021-07-15%20at%2002-33-07%20One%20Music.png" alt="Desktop: a YouTube video ready to play" width="19%">
-  <img src="Documentation/samples/Desktop/Screenshot%202021-07-15%20at%2002-35-39%20One%20Music.png" alt="Desktop: a Spotify song playing" width="19%">
-  <img src="Documentation/samples/Desktop/Screenshot%202021-07-15%20at%2002-39-47%20One%20Music.png" alt="Desktop: a YouTube video playing" width="19%">
+  <img src="Documentation/samples/Desktop/Screenshot%202021-07-15%20at%2002-27-56%20One%20Music.png" alt="Desktop: results for a song" width="19%" align="top">
+  <img src="Documentation/samples/Desktop/Screenshot%202021-07-15%20at%2002-29-38%20One%20Music.png" alt="Desktop: a Spotify song ready to play" width="19%" align="top">
+  <img src="Documentation/samples/Desktop/Screenshot%202021-07-15%20at%2002-33-07%20One%20Music.png" alt="Desktop: a YouTube video ready to play" width="19%" align="top">
+  <img src="Documentation/samples/Desktop/Screenshot%202021-07-15%20at%2002-35-39%20One%20Music.png" alt="Desktop: a Spotify song playing" width="19%" align="top">
+  <img src="Documentation/samples/Desktop/Screenshot%202021-07-15%20at%2002-39-47%20One%20Music.png" alt="Desktop: a YouTube video playing" width="19%" align="top">
 </p>
 
 ### Tablet
 
 <p align="center">
-  <img src="Documentation/samples/Tablet/Screenshot%202021-07-15%20at%2002-41-10%20One%20Music.png" alt="Tablet: home page with the Spotify login" width="32%">
-  <img src="Documentation/samples/Tablet/Screenshot%202021-07-15%20at%2002-41-31%20One%20Music.png" alt="Tablet: home page after logging in" width="32%">
-  <img src="Documentation/samples/Tablet/Screenshot%202021-07-15%20at%2002-42-03%20One%20Music.png" alt="Tablet: home page with a query typed in" width="32%">
+  <img src="Documentation/samples/Tablet/Screenshot%202021-07-15%20at%2002-41-10%20One%20Music.png" alt="Tablet: home page with the Spotify login" width="32%" align="top">
+  <img src="Documentation/samples/Tablet/Screenshot%202021-07-15%20at%2002-41-31%20One%20Music.png" alt="Tablet: home page after logging in" width="32%" align="top">
+  <img src="Documentation/samples/Tablet/Screenshot%202021-07-15%20at%2002-42-03%20One%20Music.png" alt="Tablet: home page with a query typed in" width="32%" align="top">
 </p>
 
 <p align="center">
-  <img src="Documentation/samples/Tablet/Screenshot%202021-07-15%20at%2002-28-56%20One%20Music.png" alt="Tablet: results for a song" width="19%">
-  <img src="Documentation/samples/Tablet/Screenshot%202021-07-15%20at%2002-32-08%20One%20Music.png" alt="Tablet: a YouTube video ready to play" width="19%">
-  <img src="Documentation/samples/Tablet/Screenshot%202021-07-15%20at%2002-32-34%20One%20Music.png" alt="Tablet: a Spotify song ready to play" width="19%">
-  <img src="Documentation/samples/Tablet/Screenshot%202021-07-15%20at%2002-36-46%20One%20Music.png" alt="Tablet: a Spotify song playing" width="19%">
-  <img src="Documentation/samples/Tablet/Screenshot%202021-07-15%20at%2002-37-39%20One%20Music.png" alt="Tablet: a YouTube video playing" width="19%">
+  <img src="Documentation/samples/Tablet/Screenshot%202021-07-15%20at%2002-28-56%20One%20Music.png" alt="Tablet: results for a song" width="19%" align="top">
+  <img src="Documentation/samples/Tablet/Screenshot%202021-07-15%20at%2002-32-08%20One%20Music.png" alt="Tablet: a YouTube video ready to play" width="19%" align="top">
+  <img src="Documentation/samples/Tablet/Screenshot%202021-07-15%20at%2002-32-34%20One%20Music.png" alt="Tablet: a Spotify song ready to play" width="19%" align="top">
+  <img src="Documentation/samples/Tablet/Screenshot%202021-07-15%20at%2002-36-46%20One%20Music.png" alt="Tablet: a Spotify song playing" width="19%" align="top">
+  <img src="Documentation/samples/Tablet/Screenshot%202021-07-15%20at%2002-37-39%20One%20Music.png" alt="Tablet: a YouTube video playing" width="19%" align="top">
 </p>
 
 ### Phone
 
 <p align="center">
-  <img src="Documentation/samples/Mobile/Screenshot%202021-07-15%20at%2002-44-19%20One%20Music.png" alt="Mobile: home page with the Spotify login" width="24%">
-  <img src="Documentation/samples/Mobile/Screenshot%202021-07-15%20at%2002-44-26%20One%20Music.png" alt="Mobile: home page after logging in" width="24%">
-  <img src="Documentation/samples/Mobile/Screenshot%202021-07-15%20at%2002-44-55%20One%20Music.png" alt="Mobile: home page with a query typed in" width="24%">
-  <img src="Documentation/samples/Mobile/Screenshot%202021-07-15%20at%2002-45-10%20One%20Music.png" alt="Mobile: results for a song" width="24%">
+  <img src="Documentation/samples/Mobile/Screenshot%202021-07-15%20at%2002-44-19%20One%20Music.png" alt="Mobile: home page with the Spotify login" width="24%" align="top">
+  <img src="Documentation/samples/Mobile/Screenshot%202021-07-15%20at%2002-44-26%20One%20Music.png" alt="Mobile: home page after logging in" width="24%" align="top">
+  <img src="Documentation/samples/Mobile/Screenshot%202021-07-15%20at%2002-44-55%20One%20Music.png" alt="Mobile: home page with a query typed in" width="24%" align="top">
+  <img src="Documentation/samples/Mobile/Screenshot%202021-07-15%20at%2002-45-10%20One%20Music.png" alt="Mobile: results for a song" width="24%" align="top">
 </p>
 
 <p align="center">
-  <img src="Documentation/samples/Mobile/Screenshot%202021-07-15%20at%2002-45-18%20One%20Music.png" alt="Mobile: a Spotify song ready to play" width="24%">
-  <img src="Documentation/samples/Mobile/Screenshot%202021-07-15%20at%2002-45-35%20One%20Music.png" alt="Mobile: a YouTube video ready to play" width="24%">
-  <img src="Documentation/samples/Mobile/Screenshot%202021-07-15%20at%2002-47-23%20One%20Music.png" alt="Mobile: a Spotify song asking for the Spotify app" width="24%">
-  <img src="Documentation/samples/Mobile/Screenshot%202021-07-15%20at%2002-49-15%20One%20Music.png" alt="Mobile: a YouTube video playing" width="24%">
+  <img src="Documentation/samples/Mobile/Screenshot%202021-07-15%20at%2002-45-18%20One%20Music.png" alt="Mobile: a Spotify song ready to play" width="24%" align="top">
+  <img src="Documentation/samples/Mobile/Screenshot%202021-07-15%20at%2002-45-35%20One%20Music.png" alt="Mobile: a YouTube video ready to play" width="24%" align="top">
+  <img src="Documentation/samples/Mobile/Screenshot%202021-07-15%20at%2002-47-23%20One%20Music.png" alt="Mobile: a Spotify song asking for the Spotify app" width="24%" align="top">
+  <img src="Documentation/samples/Mobile/Screenshot%202021-07-15%20at%2002-49-15%20One%20Music.png" alt="Mobile: a YouTube video playing" width="24%" align="top">
 </p>
 
 ## The Logo
